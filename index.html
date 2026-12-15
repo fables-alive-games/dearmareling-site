@@ -8,74 +8,112 @@
 <meta property="og:title" content="Dear Mareling">
 <meta property="og:description" content="A cozy, story-driven island adventure. Coming to Steam.">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root { --sea:#1f4e5f; --deep:#123440; --sand:#f4ead8; --coral:#e48a6a; --ink:#22313a; }
+  :root {
+    --bg: #efeef3;
+    --card: #ffffff;
+    --ink: #33333d;
+    --muted: #8a8a96;
+    --line: #e3e2e9;
+    --orange: #f98e52;
+    --blue: #6cc4f5;
+    --purple: #b259d0;
+    --indigo: #5b5bd6;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Nunito", sans-serif; color: var(--ink); background: var(--sand); line-height: 1.7; }
-  header { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
-    text-align: center; padding: 48px 24px; color: var(--sand);
-    background: linear-gradient(180deg, rgba(18,52,64,.25), rgba(18,52,64,.85)), url("key-art.jpg") center/cover, var(--sea); }
-  h1 { font-family: "Fraunces", serif; font-weight: 600; font-size: clamp(48px, 9vw, 112px); line-height: 1; letter-spacing: -1px; }
-  .tagline { font-size: clamp(18px, 2.4vw, 24px); margin: 20px 0 36px; max-width: 640px; opacity: .92; }
-  .btn { display: inline-block; padding: 16px 32px; border-radius: 999px; background: var(--coral); color: #fff;
-    font-weight: 600; font-size: 18px; text-decoration: none; transition: transform .15s; }
-  .btn:hover { transform: translateY(-2px); }
-  .btn.soon { background: rgba(244,234,216,.18); border: 1px solid rgba(244,234,216,.5); cursor: default; }
-  .btn.soon:hover { transform: none; }
-  section { max-width: 960px; margin: 0 auto; padding: 88px 24px; }
-  h2 { font-family: "Fraunces", serif; font-weight: 600; font-size: 36px; color: var(--deep); margin-bottom: 20px; }
-  .trailer { aspect-ratio: 16/9; width: 100%; border-radius: 16px; background: var(--deep); color: var(--sand);
-    display: flex; align-items: center; justify-content: center; font-size: 18px; overflow: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.6;
+  }
+  a { color: inherit; }
+
+  /* Toolbar */
+  .toolbar {
+    position: sticky; top: 16px; z-index: 10;
+    width: fit-content; margin: 16px auto 0; padding: 6px;
+    display: flex; gap: 4px; background: var(--card); border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(40, 40, 70, .08);
+  }
+  .toolbar a {
+    text-decoration: none; font-size: 15px; padding: 8px 14px; border-radius: 10px; color: var(--indigo);
+  }
+  .toolbar a:hover { background: #f1f0fb; }
+  .toolbar .brand { font-weight: 600; color: var(--ink); }
+
+  /* Layout */
+  .content { max-width: 820px; margin: 0 auto; padding: 28px 20px 64px; display: grid; gap: 20px; grid-template-columns: 1fr; }
+  .card { background: var(--card); border-radius: 18px; box-shadow: 0 2px 12px rgba(40, 40, 70, .06); }
+
+  .main { display: grid; gap: 20px; }
+  .pad { padding: 28px; }
+  h1 { font-size: 34px; font-weight: 700; letter-spacing: -.5px; }
+  .lead { font-size: 18px; color: #55555f; margin: 10px 0 18px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #6a6a75; background: #f2f1f6; padding: 5px 11px; border-radius: 999px; }
+  .tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+  .steam { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 12px; background: var(--indigo); color: #fff; font-weight: 600; text-decoration: none; }
+  .steam.soon { background: #e9e8f7; color: var(--indigo); cursor: default; }
+  .spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; }
+
+  .trailer { aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: #e7e6ee; display: flex; align-items: center; justify-content: center; color: var(--muted); }
   .trailer iframe { width: 100%; height: 100%; border: 0; }
-  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 32px; }
-  .feature { background: #fff; border-radius: 16px; padding: 28px; }
-  .feature h3 { font-family: "Fraunces", serif; font-size: 22px; color: var(--sea); margin-bottom: 8px; }
-  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-  .shots img { width: 100%; border-radius: 12px; display: block; }
-  footer { background: var(--deep); color: var(--sand); text-align: center; padding: 56px 24px; }
-  .social { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin: 16px 0 28px; }
-  .social a { color: var(--sand); text-decoration: none; opacity: .85; }
-  .social a:hover { opacity: 1; text-decoration: underline; }
-  .small { font-size: 14px; opacity: .7; }
+  h3 { font-size: 20px; margin-bottom: 14px; }
+
+  .follow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .follow a { text-decoration: none; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #f6f5f9; font-size: 15px; }
+  .follow a:hover { background: #eeedf7; }
+  .follow i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding-bottom: 40px; }
+
+  @media (max-width: 860px) {
+    .content { grid-template-columns: 1fr; padding-top: 20px; }
+  }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>Dear Mareling</h1>
-  <p class="tagline">A cozy, story-driven island adventure. No combat, only nature, curious creatures and Hana's journey.</p>
-  <span class="btn soon">Coming soon to Steam</span>
-</header>
+<nav class="toolbar">
+  <a class="brand" href="#">Dear Mareling</a>
+  <a href="#trailer">Trailer</a>
+  <a href="#about">About</a>
+  <a href="#follow">Follow</a>
+</nav>
 
-<section>
-  <h2>Trailer</h2>
-  <div class="trailer">Trailer coming soon</div>
-</section>
+<div class="content">
+  <main class="main">
+    <section class="card pad" id="about">
+      <h1>Dear Mareling</h1>
+      <p class="lead">A cozy, story-driven island adventure. No combat, only nature, curious creatures and Hana's journey.</p>
+      <div class="tags">
+        <span class="tag" style="--c: var(--orange)"><i></i>Story rich</span>
+        <span class="tag" style="--c: var(--blue)"><i></i>Open world</span>
+        <span class="tag" style="--c: var(--purple)"><i></i>No combat</span>
+        <span class="tag" style="--c: var(--blue)"><i></i>Relaxing</span>
+        <span class="tag" style="--c: var(--orange)"><i></i>Exploration</span>
+      </div>
+      <span class="steam soon"><span class="spin"></span>Coming soon to Steam</span>
+    </section>
 
-<section>
-  <h2>About the game</h2>
-  <p>Explore a hand-crafted island at your own pace. Meet the crabs, rabbits, deer and seagulls who live there,
-  follow Hana's story and fill the pages of her diary. There is nothing to fight here, only a world to listen to.</p>
-  <div class="features">
-    <div class="feature"><h3>No combat</h3><p>A peaceful adventure from start to finish.</p></div>
-    <div class="feature"><h3>A living island</h3><p>Creatures with their own lives and reactions to you.</p></div>
-    <div class="feature"><h3>Hana's diary</h3><p>A story you write as you explore.</p></div>
-  </div>
-</section>
+    <section class="card pad" id="trailer">
+      <h3>Trailer</h3>
+      <div class="trailer">Trailer coming soon</div>
+    </section>
 
-<footer>
-  <p>Follow the development</p>
-  <div class="social">
-    <a href="https://x.com/DearMareling">X</a>
-    <a href="https://bsky.app/profile/dearmareling.bsky.social">Bluesky</a>
-    <a href="https://www.tiktok.com/@dearmareling">TikTok</a>
-    <a href="https://www.instagram.com/dearmareling">Instagram</a>
-    <a href="https://www.youtube.com/@DearMareling">YouTube</a>
-  </div>
-  <p class="small">&copy; 2026 Fables Alive Games</p>
-</footer>
+    <section class="card pad" id="follow">
+      <h3>Follow the development</h3>
+      <div class="follow">
+        <a href="https://x.com/DearMareling" style="--c: var(--ink)"><i></i>X</a>
+        <a href="https://bsky.app/profile/dearmareling.bsky.social" style="--c: var(--blue)"><i></i>Bluesky</a>
+        <a href="https://www.tiktok.com/@dearmareling" style="--c: var(--purple)"><i></i>TikTok</a>
+        <a href="https://www.instagram.com/dearmareling" style="--c: var(--orange)"><i></i>Instagram</a>
+        <a href="https://www.youtube.com/@DearMareling" style="--c: #e5484d"><i></i>YouTube</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>&copy; 2026 Fables Alive Games</footer>
 
 </body>
 </html>
