@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dear Mareling - A cozy island adventure</title>
+<meta name="description" content="Dear Mareling is a cozy, story-driven island adventure. No combat, only nature, curious creatures and Hana's journey. Coming to Steam.">
+<meta property="og:title" content="Dear Mareling">
+<meta property="og:description" content="A cozy, story-driven island adventure. Coming to Steam.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --sea:#1f4e5f; --deep:#123440; --sand:#f4ead8; --coral:#e48a6a; --ink:#22313a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Nunito", sans-serif; color: var(--ink); background: var(--sand); line-height: 1.7; }
+  header { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 48px 24px; color: var(--sand);
+    background: linear-gradient(180deg, rgba(18,52,64,.25), rgba(18,52,64,.85)), url("key-art.jpg") center/cover, var(--sea); }
+  h1 { font-family: "Fraunces", serif; font-weight: 600; font-size: clamp(48px, 9vw, 112px); line-height: 1; letter-spacing: -1px; }
+  .tagline { font-size: clamp(18px, 2.4vw, 24px); margin: 20px 0 36px; max-width: 640px; opacity: .92; }
+  .btn { display: inline-block; padding: 16px 32px; border-radius: 999px; background: var(--coral); color: #fff;
+    font-weight: 600; font-size: 18px; text-decoration: none; transition: transform .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.soon { background: rgba(244,234,216,.18); border: 1px solid rgba(244,234,216,.5); cursor: default; }
+  .btn.soon:hover { transform: none; }
+  section { max-width: 960px; margin: 0 auto; padding: 88px 24px; }
+  h2 { font-family: "Fraunces", serif; font-weight: 600; font-size: 36px; color: var(--deep); margin-bottom: 20px; }
+  .trailer { aspect-ratio: 16/9; width: 100%; border-radius: 16px; background: var(--deep); color: var(--sand);
+    display: flex; align-items: center; justify-content: center; font-size: 18px; overflow: hidden; }
+  .trailer iframe { width: 100%; height: 100%; border: 0; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 32px; }
+  .feature { background: #fff; border-radius: 16px; padding: 28px; }
+  .feature h3 { font-family: "Fraunces", serif; font-size: 22px; color: var(--sea); margin-bottom: 8px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .shots img { width: 100%; border-radius: 12px; display: block; }
+  footer { background: var(--deep); color: var(--sand); text-align: center; padding: 56px 24px; }
+  .social { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin: 16px 0 28px; }
+  .social a { color: var(--sand); text-decoration: none; opacity: .85; }
+  .social a:hover { opacity: 1; text-decoration: underline; }
+  .small { font-size: 14px; opacity: .7; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Dear Mareling</h1>
+  <p class="tagline">A cozy, story-driven island adventure. No combat, only nature, curious creatures and Hana's journey.</p>
+  <span class="btn soon">Coming soon to Steam</span>
+</header>
+
+<section>
+  <h2>Trailer</h2>
+  <div class="trailer">Trailer coming soon</div>
+</section>
+
+<section>
+  <h2>About the game</h2>
+  <p>Explore a hand-crafted island at your own pace. Meet the crabs, rabbits, deer and seagulls who live there,
+  follow Hana's story and fill the pages of her diary. There is nothing to fight here, only a world to listen to.</p>
+  <div class="features">
+    <div class="feature"><h3>No combat</h3><p>A peaceful adventure from start to finish.</p></div>
+    <div class="feature"><h3>A living island</h3><p>Creatures with their own lives and reactions to you.</p></div>
+    <div class="feature"><h3>Hana's diary</h3><p>A story you write as you explore.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>Follow the development</p>
+  <div class="social">
+    <a href="https://x.com/DearMareling">X</a>
+    <a href="https://bsky.app/profile/dearmareling.bsky.social">Bluesky</a>
+    <a href="https://www.tiktok.com/@dearmareling">TikTok</a>
+    <a href="https://www.instagram.com/dearmareling">Instagram</a>
+    <a href="https://www.youtube.com/@DearMareling">YouTube</a>
+  </div>
+  <p class="small">&copy; 2026 Fables Alive Games</p>
+</footer>
+
+</body>
+</html>
